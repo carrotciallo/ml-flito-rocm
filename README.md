@@ -34,7 +34,7 @@ nvdiffrast, torchsparse.
 ```bash
 git clone --recurse-submodules --single-branch --branch rocm https://github.com/carrotciallo/ml-flito-rocm.git
 # or --branch rocm-zh for the Chinese demo page
-cd ml-flito
+cd ml-flito-rocm
 uv venv --python 3.12 .venv
 ```
 
