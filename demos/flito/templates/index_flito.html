@@ -8,6 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FLiTo - Image to 3D</title>
+    <script src="./static/i18n_zh.js"></script>
     <style>
         :root {
             /* Dark theme (default) */
@@ -2867,13 +2868,14 @@ function usePreset(name) {
     lightRotation = 0;
     document.getElementById("env-rotate").value = 0;
     document.getElementById("env-rotate-v").textContent = "0°";
-    document.querySelectorAll("#env-presets button").forEach((b) => b.classList.toggle("active", b.textContent === name));
+    document.querySelectorAll("#env-presets button").forEach((b) => b.classList.toggle("active", b.dataset.preset === name));
     updateMeshBarSummary();
 }
 Object.keys(PRESETS).forEach((name) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = name;
+    button.dataset.preset = name;  // matched by name, not by the (translatable) label
     button.addEventListener("click", () => usePreset(name));
     document.getElementById("env-presets").appendChild(button);
 });
@@ -2886,7 +2888,7 @@ document.getElementById("env-clear").addEventListener("click", () => {
 document.getElementById("env-background").addEventListener("change", (e) => { meshState.envBackground = e.target.checked; });
 usePreset("studio");
 // the "photo" preset: the input photo of the page's other script (setEnvironmentPhoto), decoded into pixels here
-const photoButton = [...document.querySelectorAll("#env-presets button")].find((b) => b.textContent === "photo");
+const photoButton = [...document.querySelectorAll("#env-presets button")].find((b) => b.dataset.preset === "photo");
 function showPhotoButton() {
     photoButton.disabled = !editor.hasPhoto;
     photoButton.title = editor.hasPhoto ? "Light the meshes with the input photo, its object removed"
