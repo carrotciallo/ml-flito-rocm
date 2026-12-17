@@ -10,6 +10,7 @@ import contextlib
 import io
 import math
 import typing as T
+import warnings
 
 from timm.models.vision_transformer import Mlp
 
@@ -2046,6 +2047,10 @@ class MeshDecoder_v2(torch.nn.Module):
     ):
         super().__init__()
         assert sparse_impl in ("trellis", "lito"), f"unknown sparse_impl {sparse_impl!r}"
+        if sparse_impl == "trellis" and not TRELLIS_IMPORTED:
+            # No spconv / sparse attention (e.g. ROCm): the "lito" head has the same parameters, as in `sdf_mesh`.
+            warnings.warn(f"MeshDecoder_v2: TRELLIS sparse modules unavailable ({TRELLIS_IMPORT_ERROR}); using 'lito'")
+            sparse_impl = "lito"
         self.dim_latent = dim_latent
         self.grid_size = grid_size
         self.model_vertex_normal = model_vertex_normal
